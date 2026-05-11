@@ -93,7 +93,10 @@ userSchema.statics.updatePassword = async function (email, newPassword) {
 };
 
 userSchema.statics.comparePassword = async function (candidatePassword) {
-  const isMatch = await bcrypt.compate(candidatePassword, this.password)
+  if (this.blocked_until_password && this.blocked_until_password > Date.now()) {
+    threow
+  }
+  return await bcrypt.compare(candidatePassword, this.password);
 }
 const user = mongoose.model("User", userSchema);
 export default user;
